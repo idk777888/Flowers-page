@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Attempt</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+  transition: background 1.5s ease;
+}
+
+#door {
+  font-size: 90px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s;
+}
+
+#text {
+  margin-top: 20px;
+  font-size: 22px;
+  min-height: 40px;
+}
+
+#final {
+  position: absolute;
+  font-size: 42px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+.flower {
+  position: absolute;
+  font-size: 30px;
+  pointer-events: none;
+  animation: burst 1.2s ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(0,0) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--moveX), var(--moveY)) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="door">🚪</div>
+<div id="text">knock.</div>
+<div id="final">you. obviously.</div>
+
+<script>
+let knocks = 0;
+const door = document.getElementById("door");
+const text = document.getElementById("text");
+const final = document.getElementById("final");
+
+door.addEventListener("click", function() {
+  knocks++;
+
+  door.style.transform = "translate(" + (Math.random()*10-5) + "px," + (Math.random()*10-5) + "px)";
+
+  if (knocks === 1) text.innerHTML = "knock knock.";
+  if (knocks === 2) text.innerHTML = "who's there?";
+  if (knocks === 3) text.innerHTML = "flower delivery.";
+  if (knocks === 4) text.innerHTML = "for who?";
+  if (knocks === 5) grandReveal();
+});
+
+function grandReveal() {
+
+  text.innerHTML = "";
+  door.style.display = "none";
+
+  // Dramatic blackout pause
+  setTimeout(function() {
+
+    // Background shift
+    document.body.style.background = "radial-gradient(circle, #ffb6c1, #ff69b4)";
+
+    // Big explosion
+    for (let i = 0; i < 120; i++) {
+      let flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerHTML = ["🌸","🌷","🌼"][Math.floor(Math.random()*3)];
+      flower.style.left = "50%";
+      flower.style.top = "50%";
+
+      let moveX = (Math.random() - 0.5) * window.innerWidth + "px";
+      let moveY = (Math.random() - 0.5) * window.innerHeight + "px";
+
+      flower.style.setProperty("--moveX", moveX);
+      flower.style.setProperty("--moveY", moveY);
+
+      document.body.appendChild(flower);
+
+      setTimeout(function() {
+        flower.remove();
+      }, 1200);
+    }
+
+    // Grand text reveal
+    setTimeout(function() {
+      final.style.opacity = 1;
+    }, 600);
+
+  }, 600);
+}
+</script>
+
+</body>
+  </html>
